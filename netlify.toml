@@ -1,0 +1,71 @@
+# Netlify Configuration for PRISMA IA
+# ====================================
+
+[build]
+  # Diretório de publicação (raiz do projeto)
+  publish = "."
+  
+  # Comando de build (não é necessário para site estático puro)
+  command = "echo 'PRISMA IA - Static build completed'"
+
+# Configuração de build environment
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirecionamentos e regras
+[[redirects]]
+  # SPA fallback - redireciona todas as rotas para index.html
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de segurança e performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Segurança
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Permissions Policy
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    
+    # Cache Control
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Cache para assets estáticos
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Configurações de funções (caso necessário no futuro)
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
+
+# Plugin de otimização
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+# Configurações de contexto
+[context.production]
+  command = "echo 'Production build'"
+
+[context.deploy-preview]
+  command = "echo 'Deploy preview build'"
+
+[context.branch-deploy]
+  command = "echo 'Branch deploy build'"

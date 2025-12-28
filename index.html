@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PRISMA IA - Trading Bot com Visão Computacional e Gemini AI para análise de Price Action em tempo real">
+    <meta name="keywords" content="trading bot, price action, gemini ai, trading signals, forex, cryptocurrency">
+    <title>PRISMA IA - Trading Bot com Visão Computacional</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <h1>PRISMA IA</h1>
+                    <span class="badge" id="statusBadge">Offline</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="settingsBtn">
+                        <i class="fas fa-cog"></i> Configurações
+                    </button>
+                    <button class="btn btn-primary" id="startBtn">
+                        <i class="fas fa-play"></i> Iniciar Captura
+                    </button>
+                    <button class="btn btn-danger" id="stopBtn" style="display: none;">
+                        <i class="fas fa-stop"></i> Parar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Video Capture -->
+            <section class="panel video-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-video"></i> Captura de Tela em Tempo Real</h2>
+                    <div class="timer-display">
+                        <span id="candleTimer">--:--</span>
+                        <small>Próximo scan em</small>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div class="video-container">
+                        <video id="screenVideo" autoplay playsinline></video>
+                        <canvas id="captureCanvas" style="display: none;"></canvas>
+                        <div class="video-overlay" id="videoOverlay">
+                            <i class="fas fa-desktop"></i>
+                            <p>Clique em "Iniciar Captura" para começar</p>
+                            <small>Selecione a aba da corretora quando solicitado</small>
+                        </div>
+                        <div class="scan-indicator" id="scanIndicator">
+                            <div class="scan-line"></div>
+                            <span>Analisando...</span>
+                        </div>
+                    </div>
+                    <div class="capture-info">
+                        <div class="info-item">
+                            <label>Resolução:</label>
+                            <span id="resolution">1280x720</span>
+                        </div>
+                        <div class="info-item">
+                            <label>FPS:</label>
+                            <span id="fps">0</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Última Captura:</label>
+                            <span id="lastCapture">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel - AI Analysis -->
+            <section class="panel analysis-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-brain"></i> Análise Price Action</h2>
+                    <div class="ai-status">
+                        <span class="ai-indicator" id="aiIndicator"></span>
+                        <span id="aiStatus">Gemini 1.5 Flash</span>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <!-- Current Signal -->
+                    <div class="signal-box" id="signalBox">
+                        <div class="signal-header">
+                            <h3>Sinal Atual</h3>
+                            <span class="signal-time" id="signalTime">--:--:--</span>
+                        </div>
+                        <div class="signal-content" id="signalContent">
+                            <div class="no-signal">
+                                <i class="fas fa-chart-line"></i>
+                                <p>Aguardando análise...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Details -->
+                    <div class="analysis-details">
+                        <h3>Detalhes da Análise</h3>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>Padrão Detectado:</label>
+                                <span id="pattern">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Força do Sinal:</label>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                                    <span id="confidence">0%</span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <label>Tendência:</label>
+                                <span id="trend">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Zona:</label>
+                                <span id="zone">--</span>
+                            </div>
+                        </div>
+                        <div class="analysis-text">
+                            <label>Análise Completa:</label>
+                            <div class="analysis-box" id="analysisText">
+                                Nenhuma análise disponível ainda...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voice Control -->
+                    <div class="voice-control">
+                        <h3>Controle de Voz</h3>
+                        <div class="voice-settings">
+                            <label>
+                                <input type="checkbox" id="voiceEnabled" checked>
+                                Habilitar anúncios por voz
+                            </label>
+                            <div class="volume-control">
+                                <i class="fas fa-volume-up"></i>
+                                <input type="range" id="volumeControl" min="0" max="100" value="80">
+                                <span id="volumeValue">80%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Panel - Signal History -->
+        <section class="panel history-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-history"></i> Histórico de Sinais</h2>
+                <div class="history-stats">
+                    <span>Total: <strong id="totalSignals">0</strong></span>
+                    <span>Compra: <strong id="buySignals">0</strong></span>
+                    <span>Venda: <strong id="sellSignals">0</strong></span>
+                    <span>Neutro: <strong id="neutralSignals">0</strong></span>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="history-list" id="historyList">
+                    <div class="no-history">
+                        <i class="fas fa-inbox"></i>
+                        <p>Nenhum sinal registrado ainda</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cog"></i> Configurações</h2>
+                    <button class="modal-close" id="closeSettings">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h3>Gemini AI</h3>
+                        <div class="form-group">
+                            <label for="apiKey">API Key do Gemini:</label>
+                            <input type="password" id="apiKey" placeholder="Digite sua API Key">
+                            <small>⚠️ IMPORTANTE: Nunca compartilhe sua API Key. Para produção, use variáveis de ambiente.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature">Temperatura (Precisão):</label>
+                            <input type="range" id="temperature" min="0" max="1" step="0.1" value="0.1">
+                            <span id="tempValue">0.1</span>
+                            <small>Recomendado: 0.1 para análise técnica precisa</small>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Captura de Tela</h3>
+                        <div class="form-group">
+                            <label for="captureResolution">Resolução:</label>
+                            <select id="captureResolution">
+                                <option value="1280x720" selected>1280x720 (Recomendado)</option>
+                                <option value="1920x1080">1920x1080 (Alta qualidade)</option>
+                                <option value="854x480">854x480 (Rápido)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="scanTiming">Momento do Scan (segundos):</label>
+                            <input type="number" id="scanTiming" min="1" max="59" value="57">
+                            <small>Padrão: Segundo 57 (3 segundos antes do fechamento da vela M1)</small>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Estratégia de Price Action</h3>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="rejectionPattern" checked>
+                                Detectar Rejeições (Pavios longos)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="flowPattern" checked>
+                                Detectar Fluxo (Velas de força)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="minConfidence">Confiança Mínima (%):</label>
+                            <input type="range" id="minConfidence" min="50" max="95" value="70">
+                            <span id="minConfValue">70%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelSettings">Cancelar</button>
+                    <button class="btn btn-primary" id="saveSettings">Salvar Configurações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/gemini.service.js"></script>
+    <script src="js/screen-capture.service.js"></script>
+    <script src="js/timer.service.js"></script>
+    <script src="js/voice.service.js"></script>
+    <script src="js/signal-history.service.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

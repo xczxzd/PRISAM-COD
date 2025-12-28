@@ -1,0 +1,41 @@
+{
+  "name": "prisma-ia",
+  "version": "1.0.0",
+  "description": "Trading Bot com Visão Computacional e Gemini AI para análise de Price Action em tempo real",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 -c-1",
+    "dev": "http-server -p 8000 -c-1 --cors",
+    "build": "echo 'Static site - no build needed'",
+    "test": "echo 'Tests not implemented yet'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seu-usuario/prisma-ia.git"
+  },
+  "keywords": [
+    "trading",
+    "bot",
+    "ai",
+    "gemini",
+    "price-action",
+    "technical-analysis",
+    "computer-vision",
+    "forex",
+    "cryptocurrency",
+    "trading-signals"
+  ],
+  "author": "PRISMA IA Team",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/seu-usuario/prisma-ia/issues"
+  },
+  "homepage": "https://github.com/seu-usuario/prisma-ia#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

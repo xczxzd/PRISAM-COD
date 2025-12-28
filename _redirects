@@ -1,0 +1,6 @@
+# Netlify Redirects File
+# =======================
+# Este arquivo garante que o SPA funcione corretamente
+# Todas as rotas são redirecionadas para index.html
+
+/*    /index.html   200
